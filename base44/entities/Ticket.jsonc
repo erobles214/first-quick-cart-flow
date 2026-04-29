@@ -1,0 +1,62 @@
+{
+  "name": "Ticket",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "List of items purchased",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "item_name": {
+            "type": "string"
+          },
+          "item_price": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "line_total": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Subtotal before tax"
+    },
+    "tax": {
+      "type": "number",
+      "description": "Tax amount"
+    },
+    "total": {
+      "type": "number",
+      "description": "Total amount after tax"
+    },
+    "amount_paid": {
+      "type": "number",
+      "description": "Amount paid by customer"
+    },
+    "change_due": {
+      "type": "number",
+      "description": "Change returned to customer"
+    },
+    "ticket_number": {
+      "type": "number",
+      "description": "Sequential ticket number"
+    }
+  },
+  "required": [
+    "items",
+    "subtotal",
+    "tax",
+    "total",
+    "amount_paid",
+    "change_due"
+  ]
+}

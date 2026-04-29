@@ -1,0 +1,56 @@
+{
+  "name": "MenuItem",
+  "type": "object",
+  "properties": {
+    "item_name": {
+      "type": "string",
+      "description": "Name of the menu item"
+    },
+    "item_price": {
+      "type": "number",
+      "description": "Price of the item"
+    },
+    "item_image": {
+      "type": "string",
+      "description": "URL or path to item image"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "food",
+        "drinks",
+        "desserts",
+        "sides"
+      ],
+      "default": "food",
+      "description": "Category of the menu item"
+    },
+    "tax_rate": {
+      "type": "number",
+      "default": 8.25,
+      "description": "Tax percentage applied to this item (e.g. 8.25 for 8.25%)"
+    }
+  },
+  "required": [
+    "item_name",
+    "item_price"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
